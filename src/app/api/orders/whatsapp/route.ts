@@ -7,8 +7,13 @@ import {
 import type { OrderWithItems } from "@/lib/order";
 import { getClientIp, limitWhatsAppOrder } from "@/lib/rate-limit";
 
-function buildWhatsAppUrl(order: OrderWithItems): string {
-  const phone = process.env.ADMIN_WHATSAPP?.replace(/\D/g, "") ?? "573001234567";
+function getAdminWhatsappPhone(): string {
+  const phone = process.env.ADMIN_WHATSAPP?.replace(/\D/g, "");
+  if (!phone) throw new Error("ADMIN_WHATSAPP is not configured");
+  return phone;
+}
+
+function buildWhatsAppUrl(order: OrderWithItems, phone: string): string {
   const lines = ["¡Hola! Quiero hacer un pedido en drinkr:"];
   let total = 0;
 
@@ -85,13 +90,15 @@ export async function POST(request: Request) {
       );
     }
 
+    const adminPhone = getAdminWhatsappPhone();
+
     const order = await createWhatsAppReservation(parsed.data.items, {
       reservationMinutes: getReservationMinutes(),
     });
 
     const response = NextResponse.json({
       order: serializeOrder(order),
-      whatsappUrl: buildWhatsAppUrl(order),
+      whatsappUrl: buildWhatsAppUrl(order, adminPhone),
     });
 
     response.cookies.set("order_token", order.token, {
