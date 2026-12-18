@@ -599,11 +599,11 @@ export default function AdminPage() {
                         <button
                           onClick={cancelEdit}
                           style={{
-                            backgroundColor: "transparent",
-                            color: "var(--color-text-dim)",
-                            border: "1px solid var(--color-border)",
+                            backgroundColor: "var(--color-surface-raised)",
+                            color: "var(--color-text)",
+                            border: "1px solid var(--color-border-bright)",
                             fontSize: "0.75rem",
-                            fontWeight: 500,
+                            fontWeight: 600,
                             padding: "0.3rem 0.75rem",
                             borderRadius: "4px",
                             cursor: "pointer",
